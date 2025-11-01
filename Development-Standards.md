@@ -207,9 +207,53 @@ It is important to consider performance throughout the software lifecycle, both 
 > - JetBrains dotTrace profiler 
 > - Visual Studio Diagnostic Tools / Profiler
 
+---
+
+## Security ##
+Our default methods are being determined.  Any deviations from this will need to be risk assessed with the information security board or development manager/lead.
+
+> [!Tip]
+> ### Common Checks
+> - Use of **HTTPS** is mandatory. If your code is in control of the TLS versions and ciphers used, then it should be TLS1.2+ and a “secure” set of ciphers.<br>
+> - Guard against SQL injection <br>
+> - Guard against cross site scripting <br>
+> - **DO NOT STORE** account passwords/access credentials in config files<br>
+
+
+> [!Caution]
+> ### Sensitive Data <br>
+> The general policy is that we should not expose sensitive data about client/user information available internally – in other systems, applications, tools, wiki pages etc.<br>We should also be mindful of any sensitive data in logs.  For example, don’t log BASIC authentication headers, don’t log API keys etc.<br>Sensitive client/user information, or “sensitive data” as it is any information about the client that may be used to identify the client/user which includes name, addresses, emails and documents related to the client/user.
 
 ---
 
+## Configuration ##
+Config tends to fall into:<br>
+- Application settings (settings that admins can configure)<br>
+- User settings/preferences (that a user can change via a UI).<br>
+
+Consideration should be given as to whether configuration is local or global. Often it is desirable to have the best of both worlds. A default global config that may be locally overridden, or at least parts of the config overridden. This may be say for local debug on a user’s machine, or even for online/offline design.
+
+_Local config options_:
+- web.config app config on each web server
+- machine registry for client app config
+- local profile for user settings
+
+_Global config options_:
+- Central database
+- Central file server
+- User roaming profile (user preference settings)
+
+### Sensitive Config ###
+Connection strings, user/access credentials often end up in config to reflect the environment they run in. If this is required, then credentials must stored in a secure repository such as an azure key vault or github secrets.
+
+### Environments ###
+Applications usually have a set of configs for each environment; dev/test/prod etc.
+
+> [!Tip]
+> - Don’t access the configuration directly. Wrap the configuration in a class It that implements the Strategy pattern.<br>This removes a hard dependency on the configuration file and consequently simplifies the writing of unit tests.<br>Failing to do this makes the testing of different configuration options practically impossible.<br> 
+> - Only make variables configurable if it is likely that they will need to be changed during or after release.
+
+---
 
 
 |  |  |  |

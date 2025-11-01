@@ -164,6 +164,52 @@ It is recommended to use libraries and frameworks that are still being actively 
 ---
 
 ## Tooling ##
+Whilst we favour the Microsoft technology stack, we are not constrained to using MS tools when developing and should consider the best language, methodology or framework for delivering the solution.
+
+Should a low-code solution be required, a conversation should be had with the Development Manager/Lead.
+
+---
+
+## Coding Conventions ##
+Code reviews are _**MANDATORY**_. 
+Please see [Coding Standards](Coding-Standards) for more details on best practices and expectations
+
+### Code Reviews ###
+The level of detail applied to the code review is, however, discretionary and is based on view of the lead developer.  Code reviews can encompass the following (the top 2 are mandatory):
+- **Have agreed Unit Tests been written?**
+- **Has the code been associated with work items in Azure DevOps?**
+- Is the code legible & maintainable?
+- Are there any obvious logic errors in the code?
+- Does the code conform to Development Standards?
+
+Developers should consider code reviews and/or pair programming if there is any question/concern around the approach to be taken.
+_Exceptions to this standard will need to be discussed, agreed and recorded by the Development Manager/Lead._
+
+> Use stylecop, eslint, Sonarqube etc to assist in with code quality by applying a consistent style.
+
+---
+
+## Performance ##
+Some form of performance analysis/consideration is strongly encouraged but this will be more or less important depending on the product and technology stack involved. The right approach could be as simple as a quick stop watch test, or it might involve detailed profiling and analysis.
+It is important to consider performance throughout the software lifecycle, both architecturally (using an appropriate design pattern/code structure) and also at a lower level (optimising code/queries/caching etc).
+
+> [!Tip]
+> Recommendations<br>
+> - Make performance testing part of your unit tests.  This way you can see how each of your changes affect performance during development.<br>
+> - If possible, profile your application - ideally after any major change.<br>
+> - Before making changes, consider if it is the performance which is the issue, or if its just the UX<br>
+> - Focus on performance from the user's perspective.  Not just numbers, but does it feel slow, and where?  Find the places where performance matters most.<br>
+> - Finally, consider performance from developer perspective.  A slow build or slow unit tests are a problem as they have a direct impact on productivity.<br>
+
+
+> [!Note]
+> Recommended Tools
+> - JetBrains dotTrace profiler 
+> - Visual Studio Diagnostic Tools / Profiler
+
+
+---
+
 
 
 |  |  |  |

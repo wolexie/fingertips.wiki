@@ -53,19 +53,19 @@ It is recommended that performance is considered during the design stage.
 
 ### Design Board ###
 A software development design board will sit to:
-- _**Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.**_
-- _**Help ensure consistent application of the standards**_
+- _*Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.*_
+- _*Help ensure consistent application of the standards*_
 
 The spirit of the board is that of advisory rather than formal approval.  
 The lead developer should alert the board Development Manager/Lead of upcoming design and then a meeting can be scheduled. No formal documentation is required – the intent is to ‘discuss’ and maybe influence design approach.
 
 ### Architectural Review ###
 This board sits to:
-- _**Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.**_
+- _*Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.*_
 
 This board convenes in the following circumstances:
-- _**When a completely new initiative is being developed**_
-- _**If a new technology is being proposed for use in development**_
+- _*When a completely new initiative is being developed*_
+- _*If a new technology is being proposed for use in development*_
 
 ---
 

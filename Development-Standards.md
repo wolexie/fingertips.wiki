@@ -249,7 +249,7 @@ Connection strings, user/access credentials often end up in config to reflect th
 ### Environments ###
 Applications usually have a set of configs for each environment; dev/test/prod etc.
 
-> [!Tip]
+> [!Caution]
 > - Don’t access the configuration directly. Wrap the configuration in a class It that implements the Strategy pattern.<br>This removes a hard dependency on the configuration file and consequently simplifies the writing of unit tests.<br>Failing to do this makes the testing of different configuration options practically impossible.<br> 
 > - Only make variables configurable if it is likely that they will need to be changed during or after release.
 
@@ -289,12 +289,73 @@ Both Telemetrics and exception logging should provide the following fields
 Log data should be stored in either a log file or a database and/or in application insights.
 > More information on how to set up App Insights will be included in a separate document.
 
+### External Logging
+Cloud based applications stored on App Services should also have:
+ 
+As mandatory:
+Options in app service logs settings that should be enabled:
+- [x] Application logging(Filesystem)
+- [x] Level set to _Error_
+- [x] Retention Period set to 7 (Days)
+- [x] Web server logging set to filesystem
+- [x] Quota set to 35-50(MB)
+- [x] Retention Period set to 7 (Days)
+- [x] Detailed error messages
 
-|  |  |  |
+> [!Caution]
+> ### Application Insights
+> Alert Rules on resources(App Service)<br>
+> - Logging to external providers such as Application insights on Microsoft Azure brings some additional considerations to what should be logged. We should be mindful of sensitive information being logged externally.
+> - Storing logging messages with corporate information is much the same as storing data in databases.
+
+---
+
+## Testing ##
+
+### Unit & Integration Tests
+The scope & level of unit/integration tests is discretionary and is determined by the lead developer (for some domains the effort to run unit/integration test may outweigh the benefit). Consider unit/integration tests for the critical path of the application and/or any areas which cannot be tested any other way.<br>
+An extensive suite of unit/integration tests should not be considered a replacement for a proper QA strategy.  There are several objectives behind unit/integration testing.  Primarily they allow a developer to refactor code with a high level of confidence that their changes will not introduce regressions (bugs in existing code). Code that has been written to be amenable to unit/integration testing tends to be more modular, exhibits less cohesion, is easier to understand and maintain.
+
+### Effective unit/integration tests
+
+> [!Tip]
+> - A unit test does not access external services such as a database, web service or file server. An integration test on the other hand may access an external service or database.  External resources should be considered fragile for the purposes of unit testing.<br>
+> - Another reason for not accessing external services is the need to ensure tests are fast, accessing external resources will slow them down and may not be available – thus making the tests fragile.<br>
+> - Unit tests should be configured to run as part of the build, failing tests should fail the build. If there is a need to force a build through use the [Ignore] attribute in C#, other languages have similar capabilities. ‘Ignored’ tests are recorded in the tests results.<br>Only ignore tests in extreme circumstances and do not leave ignored tests in the suite but rather fix them as a matter of urgency.<br>A test suite littered with ignored or ‘commented out’ tests is a symptom of a rotting code base.<br>
+> - Most, if not all, programming languages support unit testing. When a bug is reported write a failing test to prove the existence of the bug then fix it. You will know the bug is fixed when the test does not fail.
+
+---
+
+## Managing Work
+All projects should contain a `ReadMe.md` text file aimed at developers who may wish to edit the project. It should be written as if the developer reading it knows nothing about the project and should not contain any assumptions. It must include the following points as a minimum:
+- Purpose of project (e.g. to extract matter data from SAP and import it”
+- How to build / deploy
+- Technologies used
+- Environmental information
+- Name of Dev Lead
+- Roadmap for Maintenance – (e.g. intended period before system will be reviewed for technical debt).
+- Author details (e.g. name and email address)
+
+### Updating Work Portfolio
+Whilst the specific project for your engagement may contain a good level of detail about what you are working on, we still need to have a wider picture of what the development team is working on as a whole.
+It is everyone’s responsibility to ensure that an Epic is added for any distinct work package they are engaged on. All Developers are required to ensure that they update their Work Board Epics every sprint (7-10 days as a minimum) and they should ensure that all fields in the “Development” area/group on the Epic have been populated.
+Please note – these Work Board Epics may be shared between more than 1 developer and/or with the Test Team.
+
+### Suggested Tags for Work Items
+
+| Name | Description | Usage |
 | :--- | :--- | :--- |
-| __ | __ |  |
-| __ | __ |  |
-
+| _proposed_ | New or potential items of work. |  |
+| _planned_ | Items of work which will be starting soon or in the backlog. |  |
+| _designing_ | Items of work in the design phase. |  |
+| _waiting to start_ | Items of work which are understood but where dev hasn’t yet started. |  |
+| _in progress_ | Items of work which are in Development. |  |
+| _in test_ | Items of work which are have been reviewed and are being tested |  |
+| _ready_ | Items of work which are available for release |  |
+| _releasing_ | Items of work which are being released. |  |
+| _closed_ | Items of work where the release has completed successfully. |  |
+| _maintain_ | Items of work where _**Closed**_ and in Warranty period. |  |
+| _rejected_ | Items of work which were rejected |  |
 ---
 
 [Back to Home](.)

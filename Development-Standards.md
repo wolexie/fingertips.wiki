@@ -6,8 +6,6 @@
 Standards allow us to work more consistently, which in turn allows us to more readily pick up each other’s work and provide consistently high-quality software.  These standards are not about project methodologies, specific technologies or frameworks that change relatively often, but the fundamentals of building software.
 We recognise there are exceptions to the rule, but these will be at the discretion of the Development Manager/Lead.
 
----
-
 ### Requirements ###
 Whilst not a key part of defined standards, requirements are the key input to software development.  They take form as a requirements document or via [BDD](https://en.wikipedia.org/wiki/Behavior-driven_development "External: Read more about behaviour driven development in wikipedia"), with clearly defined [_**ACs**_](# "Acceptance Criteria -  the conditions that a product, feature, or user story must meet to be considered complete and acceptable to stakeholders").  It should be acknowledged that sometimes there are no formal requirements provided, in this instance we will need to work to ensure that the requirements (as we understand them) are still documented in the project documentation area usually stored in the wiki.
 
@@ -27,8 +25,6 @@ Estimates given at the very start of a project when only high-level objectives a
 Estimates should be in [_**PE**_](# "perfect engineering days refer to a day with no meetings or distractions") days – You should be clear that the time estimated is elapsed.
 Please ensure that you provide as many caveats and assumptions as possible especially on initial estimates when you may only know high-level objectives.
 Once your estimate is ready it should NOT be provided verbally to the Project Manager/Lead – the assumptions and caveats that go with that will ultimately be lost.  It is recommended that you present the estimate to the Project Manager to make sure it is clear what is meant by [_**PE**_](# "perfect engineering days refer to a day with no meetings or distractions") days and to explain the rationale behind the assumptions & caveats.
-
----
 
 ### User Stories/Requirement Estimates ###
 Projects are expected to follow [SCRUM](https://en.wikipedia.org/wiki/Scrum_(software_development) "External: Read more about SCRUM methodology in wikipedia") methodology and will require individual user stories/requirements to be sized.  The guidelines on sizing may be Project specific, but as a rule they should be made by the team member(s) responsible for delivering on the requirement and should relate to the total number of hours expected to deliver the requirement (including Dev, Test, Prod & Ops time).
@@ -66,6 +62,25 @@ This board sits to:
 This board convenes in the following circumstances:
 - _*When a completely new initiative is being developed*_
 - _*If a new technology is being proposed for use in development*_
+
+The lead developer should advise the board of the need to present after which architecture review processes take over.
+
+### Operational Review ###
+This board sits to:
+- _*Review operational matters.  It is the primary board responsible to the service delivery group.*_
+- _*Approve "Go Live" or "Abort Go Live" decisions*_
+- _*Approving sign off of transition to service activities.*_
+
+This board convenes in the following circumstances:
+- _*At the onset of a completely new initiative being developed*_
+- _*A new technology is being proposed for use in development*_
+
+The lead developer should advise the service management team of the need to present to board after operational review processes take over.
+
+---
+
+## Automated Build and Release ##
+
 
 ---
 

@@ -80,6 +80,8 @@ The lead developer should advise the service management team of the need to pres
 ---
 
 ## Automated Build and Release ##
+Automated Build & Release will enabled and setup in every project by default (Exceptions to this do exist but will be at the discretion of the Development Manager/Lead).
+
 
 
 ---

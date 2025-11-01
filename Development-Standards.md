@@ -337,8 +337,10 @@ All projects should contain a `ReadMe.md` text file aimed at developers who may 
 - Author details (e.g. name and email address)
 
 ### Updating Work Portfolio
-Whilst the specific project for your engagement may contain a good level of detail about what you are working on, we still need to have a wider picture of what the development team is working on as a whole.
-It is everyone’s responsibility to ensure that a Milestone is added for any distinct work package they are engaged on. All Developers are required to ensure that they update their Work Board milestones every sprint (7-10 days as a minimum) and they should ensure that all fields in the milestone have been populated.
+Whilst the specific project for your engagement may contain a good level of detail about what you are working on, we still need to have a wider picture of what the development team is working on as a whole.<br>
+It is everyone’s responsibility to ensure that a Milestone is added for any distinct work package they are engaged on.<br>
+> [!Important]
+> All Developers are required to ensure that they update their Work Board milestones every sprint (7-10 days as a minimum) and they should ensure that all fields in the milestone have been populated.
 
 ### Suggested Tags for Work Items
 

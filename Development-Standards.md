@@ -9,7 +9,7 @@ We recognise there are exceptions to the rule, but these will be at the discreti
 ---
 
 ### Requirements ###
-Whilst not a key part of defined standards, requirements are the key input to software development.  They take form as a requirements document or via [BDD](https://en.wikipedia.org/wiki/Behavior-driven_development "Read more about behaviour driven development"), with clearly defined [_**ACs**_](# "Acceptance Criteria -  the conditions that a product, feature, or user story must meet to be considered complete and acceptable to stakeholders").  It should be acknowledged that sometimes there are no formal requirements provided, in this instance we will need to work to ensure that the requirements (as we understand them) are still documented in the project documentation area usually stored in the wiki.
+Whilst not a key part of defined standards, requirements are the key input to software development.  They take form as a requirements document or via [BDD](https://en.wikipedia.org/wiki/Behavior-driven_development "External: Read more about behaviour driven development in wikipedia"), with clearly defined [_**ACs**_](# "Acceptance Criteria -  the conditions that a product, feature, or user story must meet to be considered complete and acceptable to stakeholders").  It should be acknowledged that sometimes there are no formal requirements provided, in this instance we will need to work to ensure that the requirements (as we understand them) are still documented in the project documentation area usually stored in the wiki.
 
 ---
 

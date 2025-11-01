@@ -116,10 +116,10 @@ Also, consider adding a developer user guide to the project which would contain 
 Code needs to be versioned so that we have deployable safe milestones.
 
 ### Version Number format ###
-Version numbers have meanings, they imply the intended functionality and a unique reference to each attempt to get it right!
+Version numbers have meaning, they imply the intended functionality and a unique reference to each attempt to get it right!
 
-_*[Major].[Minor].[Build].[Revision]*_ e.g `1.23.4567.12`
-_$(Year:yy)$(DayOfYear)$(Rev:.rr)_
+> _*[Major].[Minor].[Build].[Revision]*_ e.g `1.23.4567.12`. <br>
+> `_*[Year:yy].[DayOfYear][Rev:.rr]*_` may be added to the versioning process.  
 > The major number increments when significant functional and infrastructure changes occur.  
 > The minor number for lesser changes.  
 > The build number is a unique number that auto increments.  
@@ -134,7 +134,42 @@ _$(Year:yy)$(DayOfYear)$(Rev:.rr)_
 | _**github.run_number**_ | A unique number for each run of a particular workflow in a repository. This number begins at 1 for the workflow's first run, and increments with each new run. This number does not change if you re-run the workflow run. |
 | _**github.run_attempt**_ | A unique number for each attempt of a particular workflow run in a repository. This number begins at 1 for the workflow run's first attempt, and increments with each re-run. |
 
+### Version Number visibility ###
+Software should make it clear to the end user, maybe via an about dialog, and the administrator maybe by way of dll version info, or equivalent, exactly what version of software is being run.
+This is useful for the different parties to be crystal clear on what version is being worked on when dealing with QA or Operational issues.
 
+### Branching Strategy ###
+The team use Git flow to control branches.  
+The following branches are suggested, together with an explanation for their usage:
+| Branch | Status | Guidance |
+| :--- | :--- | :--- |
+| _master_ | _optional_ | This should be used to combine commits into a single release.<br>This is created on project creation and updated at the point you are ready to deliver into test.<br>These are retained as historic records of a release.<br>For new Projects, even if you don’t have any Production releases, the _master_ branch would be empty until you do your first production release.<br>_Exceptions to this standard will need to be discussed, agreed and recorded by the Development Manager/Lead._ |
+| _main_ | _*mandatory*_ | This will contain Production Release code only. <br>_You should _**NOT**_ check in directly into the main Branch but should use the Rebase function._ |
+| _<feature_branch>_ | _mandatory_ | All feature/release branches should be rebased from main.<br>Each feature branch should be descriptive of the task being carried out. This is mandatory when working in a multi-developer environment. |
+| _<hotfix_tag_name>_ | _optional_ | This will contain copy of commits currently in master to apply a hotfix and must be applied to _main_ on completion  |
+
+> Builds should be created from either _main_ / _<feature_branch>_ or _master_ branch (dependant on agreed approach) and merged rebased into _master_.
+The agreed branching strategy must be documented in the project wiki page
+
+### Release Notes ###
+As a team, we commit to providing release notes which provide clarity on what changes have been made in each release and which link back to work items.
+The release note must be produced/generated using linked Github issue data. 
+For example, by using [PRs](/ "Pull Requests") if necessary, you should provide additional information in the release notes section.
+Consider tagging with appropriate context like “Ready for Test” (in addition to any automated build/release functionality) to clearly signal what work items are included in the build and are ready for testing.
+The agreed release notes approach must be documented on the project wiki page
+
+### Third-Party Libraries ###
+It is recommended to use libraries and frameworks that are still being actively maintained and that have a good development community around them (i.e. consider vulnerability of third party products avoid abandonware).
+
+---
+
+## Tooling ##
+
+
+|  |  |  |
+| :--- | :--- | :--- |
+| __ | __ |  |
+| __ | __ |  |
 
 ---
 

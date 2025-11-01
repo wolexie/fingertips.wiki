@@ -1,11 +1,12 @@
 # Coding Standards 
 This document outlines the required coding standards and version control procedures for all projects developed by the development team. Adherence to these standards is mandatory for all code contributions.
 
-The core philosophy behind these standards is:
-- **Readability**: Code should be easy to read and understand, as most time is spent reading code rather than writing it.<br>
-- **Maintainability**: Code changes should be safe, predictable, and simple to implement.<br>
-- **Consistency**: A consistent style simplifies collaboration and reduces mental overhead. <br>
-- **Performance**: Code should be efficient, though not at the expense of clarity.
+> [!Important]
+> The core philosophy behind these standards is:<br>
+> - **Readability**: Code should be easy to read and understand, as most time is spent reading code rather than writing it.<br>
+> - **Maintainability**: Code changes should be safe, predictable, and simple to implement.<br>
+> - **Consistency**: A consistent style simplifies collaboration and reduces mental overhead. <br>
+> - **Performance**: Code should be efficient, though not at the expense of clarity.
 
 *This document is evolving*
 
@@ -81,13 +82,68 @@ The core philosophy behind these standards is:
 ### Git Workflow and Version Control
 Effective use of Git is critical for team collaboration and project stability. All projects must adhere to the following workflow rules, based on the Git Flow branching model.
 
+### Branching Model
 | Branch | Purpose | Source Branch | Merges Allowed |
 | :--- | :--- | :--- | :--- |
-| _master_ | Prod-Ready (Deployment Target) | N/A | release, hotfix (via PR) |
-| _main_ | Latest Integrated Code | N/A | _<feature_branch>_,hotfix (via PR) |
-| | | | |
+| _master_ | Prod-Ready (Deployment Target) | N/A | release, hotfix (via [PR](# "Pull Request")) |
+| _main_ | Latest Integrated Code | N/A | _<feature_branch>_, hotfix (via [PR](# "Pull Request")) |
+| _<feature_branch>_ | New feature branch | _main | hotfix, _main_ , tagged commit on _master_ (via rebase strategy) |
+
+### Feature Development
+- Branch Creation: Branch off _main_.
+- Naming Convention: Use <developer_name>/feature/<short-description> or feat/<WORKITEM-ID>-<description> (e.g., feature/user-profile-update).
+- Completion: Merge back into _main_ via a Pull Request (PR).
+
+### Release Management
+- Release Branches: Used for final testing and minor fixes before a production deployment.
+- Creation: Branch off _main_.
+- Naming: release/<version-number> (e.g., release/1.0.0).
+- Process: Merge into _master_ (with a version tag) and then immediately merge into _main_.
+
+### Hotfixes
+- Hotfix Branches: Used to quickly patch critical bugs in the main (production) branch.
+- Creation: Branch off _master_.
+- Naming: hotfix/<version-number> (e.g., hotfix/1.0.1).
+- Process: Merge into _master_ (with a version tag) and then immediately merge into _main_.
 
 ---
+
+## Commit History and Hygiene
+
+### Pull Request (PR) Requirements
+- All merges into _main_ or _master_ must use a [PR](# "Pull Request").
+- A minimum of one (1) reviewer approval is mandatory before merging.
+
+### Commit Messages (Conventional Commits)
+Commit messages must be clear, descriptive, and follow this structure: type(scope): subject
+| Type | Description |
+| :--- | :--- |
+| _feat_ | A new feature |
+| _fix_ | Bug fix |
+| _refactor_ | A code change that is neither a feature nor a fix. |
+| _docs_ | Documentation only changes. |
+| _chore_ | Routine maintenance, build updates, or dependency bumps. |
+
+- Subject: Max 50 characters. Must be in the imperative mood (e.g., "Add user profile endpoint," not "_Added_ user profile endpoint").
+- Body (_**Optional**_): Use to explain why the change was made.
+
+### Merge Strategy
+- **Squash Merging** is the preferred strategy when merging feature branches into _main_. This keeps the _main_ history clean and feature-focused.
+
+---
+
+## Automated Tools and Enforcement
+> [!Important]
+> Compliance with these standards will be enforced using automated tools integrated into the development environment and the CI/CD pipeline<br>
+
+| Tool | Purpose | Status |
+| :--- | :--- | :--- |
+| Linter (e.g., ESLint, Pylint) | Enforces style, structure, and catches common errors. | _**Required**_ |
+| Formatter (e.g., Prettier, Black) | Automatically standardises code style (spacing, line breaks, etc.). | _**Required**_ |
+| Git Hooks (e.g., Husky) | Runs Linter/Formatter pre-commit to prevent non-compliant code from being committed. | _**Strongly Recommended**_ |
+
+---
+
 
 ## Backend Best Practices
 

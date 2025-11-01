@@ -108,6 +108,18 @@ The following Repository structure is recommended but is not enforced:
 | /pipeline/infrastructure | Contains infrastructure definition for project |
 | /pipeline/pipeline | Containn pipeline definition for project |
 
+It may be useful to consider cloning the project repository once setup from Github first.  This approach ensures that all relevant structures have been created including the `ReadMe.md` and `.gitignore` files.
+For .net solutions you may want to consider starting a blank solution.  This will create the `sln` file in the root folder and then you can add projects more easily to the `/src` folder as you need them.
+Also, consider adding a developer user guide to the project which would contain how to run the project by anyone unfamiliar with the project. It should contain all dependencies to ensure it can be followed to successfully launch and run the project.
+
+### Versioning ###
+Code needs to be versioned so that we have deployable safe milestones.
+
+### Version Number format ###
+Version numbers have meanings, they imply the intended functionality and a unique reference to each attempt to get it right!
+_[Major].[Minor].[Build].[Revision]_ `1.23.4567.12`
+
+
 ---
 
 [Back to Home](.)

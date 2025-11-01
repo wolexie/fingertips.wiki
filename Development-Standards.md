@@ -1,8 +1,6 @@
-# Software Development Standards #
-&nbsp;
-## Introduction ##
-### Why do we need standards? ###
+## Overview
 
+### Why do we need standards?
 Standards allow us to work more consistently, which in turn allows us to more readily pick up each other’s work and provide consistently high-quality software.  These standards are not about project methodologies, specific technologies or frameworks that change relatively often, but the fundamentals of building software.
 We recognise there are exceptions to the rule, but these will be at the discretion of the Development Manager/Lead.
 
@@ -32,7 +30,7 @@ There is value in providing estimates on individual requirements for [_**BAU**_]
 
 ---
 
-## Design ##
+## Design
 Complex projects require design documentation that cover as a minimum the following:
 - **Scope**
 - **Architectural Component Diagram**
@@ -47,7 +45,7 @@ The built-in wiki application in the github project site is suggested to be used
 As a rule of thumb, a design document should be produced for all projects. Exceptions to this rule would be for very small-scale projects where the effort of producing the design document would outweigh the benefit.  The design (documented or not) of all new project work should be presented to the development team for discussion at the scheduled team meeting.
 It is recommended that performance is considered during the design stage.
 
-### Design Board ###
+### Design Board
 A software development design board will sit to:
 - _*Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.*_
 - _*Help ensure consistent application of the standards*_
@@ -55,7 +53,7 @@ A software development design board will sit to:
 The spirit of the board is that of advisory rather than formal approval.  
 The lead developer should alert the board Development Manager/Lead of upcoming design and then a meeting can be scheduled. No formal documentation is required – the intent is to ‘discuss’ and maybe influence design approach.
 
-### Architectural Review ###
+### Architectural Review
 This board sits to:
 - _*Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.*_
 
@@ -65,7 +63,7 @@ This board convenes in the following circumstances:
 
 The lead developer should advise the board of the need to present after which architecture review processes take over.
 
-### Operational Review ###
+### Operational Review
 This board sits to:
 - _*Review operational matters.  It is the primary board responsible to the service delivery group.*_
 - _*Approve "Go Live" or "Abort Go Live" decisions*_
@@ -79,17 +77,17 @@ The lead developer should advise the service management team of the need to pres
 
 ---
 
-## Automated Build and Release ##
+## Automated Build and Release
 Automated Build & Release will enabled and setup in every project by default (Exceptions to this do exist but will be at the discretion of the Development Manager/Lead).
 
 ---
 
-## Source Control ##
+## Source Control
 Our default repository for all source code is within a Github project.
 > [!Tip]
 > Familiarity with git is essential
 
-### Repository Structure ###
+### Repository Structure
 When working on code you should store it in repos\project-name directory and use git to control your changes/commits.
 
 The following Repository structure is recommended but is not enforced:
@@ -112,10 +110,10 @@ It may be useful to consider cloning the project repository once setup from Gith
 For .net solutions you may want to consider starting a blank solution.  This will create the `sln` file in the root folder and then you can add projects more easily to the `/src` folder as you need them.
 Also, consider adding a developer user guide to the project which would contain how to run the project by anyone unfamiliar with the project. It should contain all dependencies to ensure it can be followed to successfully launch and run the project.
 
-### Versioning ###
+### Versioning
 Code needs to be versioned so that we have deployable safe milestones.
 
-### Version Number format ###
+### Version Number format
 Version numbers have meaning, they imply the intended functionality and a unique reference to each attempt to get it right!
 
 > _*[Major].[Minor].[Build].[Revision]*_ e.g `1.23.4567.12`. <br>
@@ -134,11 +132,11 @@ Version numbers have meaning, they imply the intended functionality and a unique
 | _**github.run_number**_ | A unique number for each run of a particular workflow in a repository. This number begins at 1 for the workflow's first run, and increments with each new run. This number does not change if you re-run the workflow run. |
 | _**github.run_attempt**_ | A unique number for each attempt of a particular workflow run in a repository. This number begins at 1 for the workflow run's first attempt, and increments with each re-run. |
 
-### Version Number visibility ###
+### Version Number visibility
 Software should make it clear to the end user, maybe via an about dialog, and the administrator maybe by way of dll version info, or equivalent, exactly what version of software is being run.
 This is useful for the different parties to be crystal clear on what version is being worked on when dealing with QA or Operational issues.
 
-### Branching Strategy ###
+### Branching Strategy
 The team use Git flow to control branches.  
 The following branches are suggested, together with an explanation for their usage:
 | Branch | Status | Guidance |
@@ -151,30 +149,30 @@ The following branches are suggested, together with an explanation for their usa
 > Builds should be created from either _main_ / _<feature_branch>_ or _master_ branch (dependant on agreed approach) and merged rebased into _master_.
 The agreed branching strategy must be documented in the project wiki page
 
-### Release Notes ###
+### Release Notes
 As a team, we commit to providing release notes which provide clarity on what changes have been made in each release and which link back to work items.
 The release note must be produced/generated using linked Github issue data. 
 For example, by using [PRs](/ "Pull Requests") if necessary, you should provide additional information in the release notes section.
 Consider tagging with appropriate context like “Ready for Test” (in addition to any automated build/release functionality) to clearly signal what work items are included in the build and are ready for testing.
 The agreed release notes approach must be documented on the project wiki page
 
-### Third-Party Libraries ###
+### Third-Party Libraries
 It is recommended to use libraries and frameworks that are still being actively maintained and that have a good development community around them (i.e. consider vulnerability of third party products avoid abandonware).
 
 ---
 
-## Tooling ##
+## Tooling
 Whilst we favour the Microsoft technology stack, we are not constrained to using MS tools when developing and should consider the best language, methodology or framework for delivering the solution.
 
 Should a low-code solution be required, a conversation should be had with the Development Manager/Lead.
 
 ---
 
-## Coding Conventions ##
+## Coding Conventions
 Code reviews are _**MANDATORY**_. 
 Please see [Coding Standards](Coding-Standards) for more details on best practices and expectations
 
-### Code Reviews ###
+### Code Reviews
 The level of detail applied to the code review is, however, discretionary and is based on view of the lead developer.  Code reviews can encompass the following (the top 2 are mandatory):
 - **Have agreed Unit Tests been written?**
 - **Has the code been associated with work items in Azure DevOps?**
@@ -189,7 +187,7 @@ _Exceptions to this standard will need to be discussed, agreed and recorded by t
 
 ---
 
-## Performance ##
+## Performance
 Some form of performance analysis/consideration is strongly encouraged but this will be more or less important depending on the product and technology stack involved. The right approach could be as simple as a quick stop watch test, or it might involve detailed profiling and analysis.
 It is important to consider performance throughout the software lifecycle, both architecturally (using an appropriate design pattern/code structure) and also at a lower level (optimising code/queries/caching etc).
 
@@ -209,10 +207,10 @@ It is important to consider performance throughout the software lifecycle, both 
 
 ---
 
-## Security ##
+## Security
 Our default methods are being determined.  Any deviations from this will need to be risk assessed with the information security board or development manager/lead.
 
-> [!Tip]
+> [!Important]
 > ### Common Checks
 > - Use of **HTTPS** is mandatory. If your code is in control of the TLS versions and ciphers used, then it should be TLS1.2+ and a “secure” set of ciphers.<br>
 > - Guard against SQL injection <br>
@@ -222,11 +220,13 @@ Our default methods are being determined.  Any deviations from this will need to
 
 > [!Caution]
 > ### Sensitive Data <br>
-> The general policy is that we should not expose sensitive data about client/user information available internally – in other systems, applications, tools, wiki pages etc.<br>We should also be mindful of any sensitive data in logs.  For example, don’t log BASIC authentication headers, don’t log API keys etc.<br>Sensitive client/user information, or “sensitive data” as it is any information about the client that may be used to identify the client/user which includes name, addresses, emails and documents related to the client/user.
+> - The general policy is that we should not expose sensitive data about client/user information available internally – in other systems, applications, tools, wiki pages etc.<br>
+> - We should also be mindful of any sensitive data in logs.  For example, don’t log BASIC authentication headers, don’t log API keys etc.<br>
+> - Sensitive client/user information, or “sensitive data” as it is any information about the client that may be used to identify the client/user which includes name, addresses, emails and documents related to the client/user.
 
 ---
 
-## Configuration ##
+## Configuration
 Config tends to fall into:<br>
 - Application settings (settings that admins can configure)<br>
 - User settings/preferences (that a user can change via a UI).<br>
@@ -243,22 +243,22 @@ _Global config options_:
 - Central file server
 - User roaming profile (user preference settings)
 
-### Sensitive Config ###
+### Sensitive Config
 Connection strings, user/access credentials often end up in config to reflect the environment they run in. If this is required, then credentials must stored in a secure repository such as an azure key vault or github secrets.
 
-### Environments ###
+### Environments
 Applications usually have a set of configs for each environment; dev/test/prod etc.
 
 > [!Caution]
-> - Don’t access the configuration directly. Wrap the configuration in a class It that implements the Strategy pattern.<br>This removes a hard dependency on the configuration file and consequently simplifies the writing of unit tests.<br>Failing to do this makes the testing of different configuration options practically impossible.<br> 
+> - Don’t access the configuration directly. Wrap the configuration in a class that implements the Strategy pattern.<br>This removes a hard dependency on the configuration file and consequently simplifies the writing of unit tests.<br>Failing to do this makes the testing of different configuration options practically impossible.<br> 
 > - Only make variables configurable if it is likely that they will need to be changed during or after release.
 
-### Feature Toggling ###
+### Feature Toggling
 Feature toggling is a convenient mechanism to toggle functionality at runtime. This can help at build time by sometimes reducing the need to branch when an isolated feature can be toggled. It is also useful when deploying a change, but the exact switch date is unknown and may require a rollback.
 
 ---
 
-## Logging ##
+## Logging
 
 ### General
 Log to text files on the local filesystem before considering other destinations. All other loggings in the deployment environments will be to app insights. For services, also log to the Windows event log.
@@ -310,7 +310,7 @@ Options in app service logs settings that should be enabled:
 
 ---
 
-## Testing ##
+## Testing
 
 ### Unit & Integration Tests
 The scope & level of unit/integration tests is discretionary and is determined by the lead developer (for some domains the effort to run unit/integration test may outweigh the benefit). Consider unit/integration tests for the critical path of the application and/or any areas which cannot be tested any other way.<br>
@@ -318,7 +318,7 @@ An extensive suite of unit/integration tests should not be considered a replacem
 
 ### Effective unit/integration tests
 
-> [!Tip]
+> [!Note]
 > - A unit test does not access external services such as a database, web service or file server. An integration test on the other hand may access an external service or database.  External resources should be considered fragile for the purposes of unit testing.<br>
 > - Another reason for not accessing external services is the need to ensure tests are fast, accessing external resources will slow them down and may not be available – thus making the tests fragile.<br>
 > - Unit tests should be configured to run as part of the build, failing tests should fail the build. If there is a need to force a build through use the [Ignore] attribute in C#, other languages have similar capabilities. ‘Ignored’ tests are recorded in the tests results.<br>Only ignore tests in extreme circumstances and do not leave ignored tests in the suite but rather fix them as a matter of urgency.<br>A test suite littered with ignored or ‘commented out’ tests is a symptom of a rotting code base.<br>
@@ -359,4 +359,4 @@ It is everyone’s responsibility to ensure that a Milestone is added for any di
 | _rejected_ | Items of work which were rejected |  |
 ---
 
-[Back to Home](.)
+[Home](.) &nbsp;[⬆️](#overview)

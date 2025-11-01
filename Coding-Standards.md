@@ -1,9 +1,9 @@
-# Coding Standards 
+## Overview 
 This document outlines the required coding standards and version control procedures for all projects developed by the development team. Adherence to these standards is mandatory for all code contributions.
 
 > [!Important]
 > The core philosophy behind these standards is:<br>
-> - **Readability**: Code should be easy to read and understand, as most time is spent reading code rather than writing it.<br>
+> - **Readability**: Code should be easy to read and understand (time is mostly spent reading rather than writing code).<br>
 > - **Maintainability**: Code changes should be safe, predictable, and simple to implement.<br>
 > - **Consistency**: A consistent style simplifies collaboration and reduces mental overhead. <br>
 > - **Performance**: Code should be efficient, though not at the expense of clarity.
@@ -18,11 +18,21 @@ This document outlines the required coding standards and version control procedu
 - [Error Handling](#error-handling)
 - [Testing](#testing)
 - [Security](#security)
-- [Directory Structure/Layout Best Practices](#directory-structurelayout)
+- [Directory Structure/Layout](#directory-structurelayout)
 - [Git Workflow and Version Control](#git-workflow-and-version-control)
-- [Backend Best Practices](#backend-best-practices)
-- [Frontend Best Practices](#frontend-best-practices)
-- [Unit/Integration Test Best Practices](#unitintegration-test-best-practices)
+  - [Branching Model](#branching-model)
+  - [Feature Development](#feature-development)
+  - [Release Management](#release-management)
+  - [Hotfixes](#hotfixes)
+- [Commit History and Hygiene](#commit-history-and-hygiene)
+  - [Pull Request Requirements](#pull-request-requirements)
+  - [Commit Messages (Conventional Commits)](#commit-messages-conventional-commits)
+  - [Merge Strategy](#merge-strategy)
+- [Automated Tools and Enforcement](#automated-tools-and-enforcement)
+- [Best Practices](#best-practices)
+  - [Backend](#backend)
+  - [Frontend](#frontend)
+  - [Unit/Integration Test](#unitintegration-test)
 
 ---
 ## General Coding Rules
@@ -49,7 +59,6 @@ This document outlines the required coding standards and version control procedu
 ### Architecture and Design Principles
 - [**SOLID**](https://en.wikipedia.org/wiki/SOLID "External: Read more about SOLID principles in wikipedia"): Keep SOLID principles in mind so as to create maintainable, scalable, and flexible code.
 - If a file exceeds 500 lines, consider refactoring it into smaller, more focused modules
-
 
 ### Error Handling
 - Use `try...catch` blocks for handling exceptions.
@@ -79,7 +88,9 @@ This document outlines the required coding standards and version control procedu
 - **Public Assets:** Store static assets (images, fonts) in a designated `public` or `assets` directory.
 - **Documentation:** Maintain a `docs` directory for project documentation, including API documentation, setup guides, and architectural decisions.
 
-### Git Workflow and Version Control
+---
+
+## Git Workflow and Version Control
 Effective use of Git is critical for team collaboration and project stability. All projects must adhere to the following workflow rules, based on the Git Flow branching model.
 
 ### Branching Model
@@ -110,7 +121,7 @@ Effective use of Git is critical for team collaboration and project stability. A
 
 ## Commit History and Hygiene
 
-### Pull Request (PR) Requirements
+### Pull Request Requirements
 - All merges into _main_ or _master_ must use a [PR](# "Pull Request").
 - A minimum of one (1) reviewer approval is mandatory before merging.
 
@@ -144,9 +155,9 @@ Commit messages must be clear, descriptive, and follow this structure: type(scop
 
 ---
 
+## Best Practices
 
-## Backend Best Practices
-
+### Backend
 - **API Design:** Follow RESTful principles for API design. Use consistent naming conventions for endpoints.
 - **Relational Database:** Use an Object-Relational Mapper (ORM) to interact with the database. Use database migrations to manage schema changes.
 - **NoSQL Database:**
@@ -159,10 +170,7 @@ Commit messages must be clear, descriptive, and follow this structure: type(scop
 - **Configuration:** Store configuration in environment variables or key vault. Do not hardcode configuration values in the code.
 - **Logging:** Use structured logging to make logs easier to search and analyze.
 
----
-
-## Frontend Best Practices
-
+### Frontend
 - **Component-Based Architecture:** Design UI using reusable components. Each component should have a single responsibility.
 - **State Management:** Use a predictable state management library (e.g., Redux toolkit, Zustand, React Context API) for complex applications.
 - **Performance Optimization:**
@@ -172,8 +180,7 @@ Commit messages must be clear, descriptive, and follow this structure: type(scop
 - **Accessibility (A11y):** Ensure your application is accessible to all users, including those with disabilities. Use semantic HTML and ARIA attributes.
 - **Responsive Design:** Design for various screen sizes and devices using CSS media queries or responsive frameworks.
 
-### Considerations when developing in React.js with TypeScript
-
+### Considerations when developing in React.js with TypeScript<br>
 - **Typing Props:** Always define types for component props using TypeScript interfaces.
 
   ```typescript
@@ -228,7 +235,7 @@ Commit messages must be clear, descriptive, and follow this structure: type(scop
   );
   ```
 
-## Unit/Integration Test Best Practices
+### Unit/Integration Test
 > [!Tip]
 > Tests are part of the system not an overhead.
 
@@ -244,6 +251,6 @@ Commit messages must be clear, descriptive, and follow this structure: type(scop
 - Use mocks, fakes and stubs to impersonate external dependencies where necessary.<br>Avoid having a mock return a mock, it can lead to messy, hard to understand code.
 - If you really must return a mock from a mock, hide the implementation in a method to avoid cognitive load on the reader.
 
+---
 
-
-[Back to Home](.)
+[Home](.) &nbsp;[⬆️](#overview) 

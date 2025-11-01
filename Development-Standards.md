@@ -117,7 +117,20 @@ Code needs to be versioned so that we have deployable safe milestones.
 
 ### Version Number format ###
 Version numbers have meanings, they imply the intended functionality and a unique reference to each attempt to get it right!
-_[Major].[Minor].[Build].[Revision]_ `1.23.4567.12`
+
+_*[Major].[Minor].[Build].[Revision]*_ e.g `1.23.4567.12`
+> [!Note]
+> Please see [Github Context documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context) for more details. 
+
+> _**github.run_id**_: A unique number for each workflow run within a repository. This number does not change if you re-run the workflow run.  
+> _**github.run_number**_: A unique number for each run of a particular workflow in a repository. This number begins at 1 for the workflow's first run, and increments with each new run. This number does not change if you re-run the workflow run.  
+> _**github.run_attempt**_: A unique number for each attempt of a particular workflow run in a repository. This number begins at 1 for the workflow run's first attempt, and increments with each re-run.  
+
+
+The major number increments when significant functional and infrastructure changes occur.
+The minor number for lesser changes.
+The build number is a unique number that auto increments.  
+It distinguishes one build form another and is useful in the Dev/QA cycle for a given release.
 
 
 ---

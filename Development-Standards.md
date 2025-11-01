@@ -338,8 +338,7 @@ All projects should contain a `ReadMe.md` text file aimed at developers who may 
 
 ### Updating Work Portfolio
 Whilst the specific project for your engagement may contain a good level of detail about what you are working on, we still need to have a wider picture of what the development team is working on as a whole.
-It is everyone’s responsibility to ensure that a Milestone is added for any distinct work package they are engaged on. All Developers are required to ensure that they update their Work Board milestones every sprint (7-10 days as a minimum) and they should ensure that all fields in the “Development” area/group on the Epic have been populated.
-Please note – these Work Board Epics may be shared between more than 1 developer and/or with the Test Team.
+It is everyone’s responsibility to ensure that a Milestone is added for any distinct work package they are engaged on. All Developers are required to ensure that they update their Work Board milestones every sprint (7-10 days as a minimum) and they should ensure that all fields in the milestone have been populated.
 
 ### Suggested Tags for Work Items
 

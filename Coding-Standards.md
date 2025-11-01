@@ -11,12 +11,14 @@ The core philosophy behind these standards is:
 
 ## Table of Contents
 - [Naming Conventions](#naming-conventions)
-- [Formatting](#formatting)
-- [Comments](#comments)
+- [Formatting and Layout](#formatting-and-layout)
+- [Comments and Documentation](#comments-and-documentation)
+- [Architecture and Design Principles](#architecture-and-design-principles)
 - [Error Handling](#error-handling)
 - [Testing](#testing)
 - [Security](#security)
 - [Directory Structure/Layout Best Practices](#directory-structurelayout)
+- [Git Workflow and Version Control](#git-workflow-and-version-control)
 - [Backend Best Practices](#backend-best-practices)
 - [Frontend Best Practices](#frontend-best-practices)
 - [Unit/Integration Test Best Practices](#unitintegration-test-best-practices)
@@ -28,59 +30,46 @@ The core philosophy behind these standards is:
 - **Variables and Functions:** Use `camelCase` names (e.g., `let myVariable`, `function calculateTotal`) and names should be description.
 - **Constants:** Use `UPPER_CASE` for global, unchangeable constants (e.g., `const MAX_SIZE = 100`).
 - **Classes and Constructors:** Use `PascalCase` for class names (e.g., `class MyClass {}`).
+- **Booleans**: Names may start with can, is, has, or should (e.g., isValidUser).
 - **Files:** Use `kebab-case` for file names (e.g., `my-component.js`).
 
----
-
-## Formatting
-
-### Frontend Development
-- **Indentation:** Use tab or 4 spaces for indentation.
-- **Line Length:** Keep lines under 80 characters.
-- **Semicolons:** Use semicolons at the end of statements.
-- **Quotes:** Use single quotes for strings.
-
-### Backend Development
-- **Indentation**: Same as frontend development
+### Formatting and Layout
+- **Indentation:** Use 4 spaces for indentation.
 - **Line Length**: Favour short length methods (_if it is long, consider refactoring or extracting methods from it_)
-- [**SOLID**](https://en.wikipedia.org/wiki/SOLID "External: Read more about SOLID principles in wikipedia"): Keep SOLID principles in mind so as to create maintainable, scalable, and flexible code.
----
+- **Semicolons:** Use semicolons at the end of statements.
+- **Quotes (Frontend):** Use single quotes for strings.
+- **Spacing**: Use spaces around binary operators (+, =, ==). No spaces between a function name and its parentheses (myFunction()).
 
-## Comments
-
-- Write clear and concise comments.
-- Use comments to explain complex logic.
+### Comments and Documentation
+- **Focus**: Comments should explain why a piece of code exists or the intent of a complex algorithm does, not simply restate the what.
 - Avoid obvious comments.
+- **API Documentation**: All public classes, functions, and complex modules must have docstrings/comments describing purpose, arguments (type, description), and return value
 
----
+### Architecture and Design Principles
+- [**SOLID**](https://en.wikipedia.org/wiki/SOLID "External: Read more about SOLID principles in wikipedia"): Keep SOLID principles in mind so as to create maintainable, scalable, and flexible code.
+- If a file exceeds 500 lines, consider refactoring it into smaller, more focused modules
 
-## Error Handling
 
+### Error Handling
 - Use `try...catch` blocks for handling exceptions.
+- Use custom, descriptive exceptions/errors instead of generic ones (e.g., UserNotFoundException).
+- Always log exceptions at the point of catching, including a stack trace and relevant context.
 - Log errors to a logging service.
+- Avoid "swallowing" errors (catching an exception and doing nothing).
 - Provide user-friendly error messages.
 
----
-
-## Testing
-
+### Testing
 - Write unit/integration tests for all new features.
 - Aim for 80% code coverage.
 - Use a testing framework like Jest or Mocha for frontend, NUnit for C# projects.
 
----
-
-## Security
-
+### Security
 - Sanitize all user input.
 - Use parameterized queries to prevent SQL injection.
 - Store passwords securely using a hashing algorithm.
 - Store application variables in key vault
 
----
-
-## Directory Structure/Layout
-
+### Directory Structure/Layout
 - **Feature-Based:** Organize files by feature rather than by type (e.g., `src/features/auth/` instead of `src/components/auth/`, `src/pages/auth/`).
 - **Clear Naming:** Use descriptive names for folders and files that clearly indicate their purpose.
 - **Flat Structure (when appropriate):** Avoid deep nesting of directories. A flatter structure can improve readability and navigation.
@@ -88,6 +77,15 @@ The core philosophy behind these standards is:
 - **Configuration Files:** Keep project-level configuration files (e.g., `package.json`, `tsconfig.json`, `vite.config.ts`) at the root of the project.
 - **Public Assets:** Store static assets (images, fonts) in a designated `public` or `assets` directory.
 - **Documentation:** Maintain a `docs` directory for project documentation, including API documentation, setup guides, and architectural decisions.
+
+### Git Workflow and Version Control
+Effective use of Git is critical for team collaboration and project stability. All projects must adhere to the following workflow rules, based on the Git Flow branching model.
+
+| Branch | Purpose | Source Branch | Merges Allowed |
+| :--- | :--- | :--- | :--- |
+| _master_ | Prod-Ready (Deployment Target) | N/A | release, hotfix (via PR) |
+| _main_ | Latest Integrated Code | N/A | _<feature_branch>_,hotfix (via PR) |
+| | | | |
 
 ---
 

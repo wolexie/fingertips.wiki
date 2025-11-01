@@ -95,7 +95,7 @@ When working on code you should store it in repos\project-name directory and use
 The following Repository structure is recommended but is not enforced:
 
 | Directory | Description |
-| :---:  | :---: |
+| :---  | :--- |
 | / | Root directory of project and may contain solution file, nuget config |
 | /src | Contains all development projects |
 | /tests | Contains all unit/integration test projects |

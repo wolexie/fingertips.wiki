@@ -1,4 +1,175 @@
-This is a placeholder for the coding standards page
+# Coding Standards 
+
+This document provides coding standards for projects. Following these standards will help us write clean, consistent, and maintainable code.
+
+*This document is evolving*
+
+## Table of Contents
+- [Naming Conventions](#naming-conventions)
+- [Formatting](#formatting)
+- [Comments](#comments)
+- [Error Handling](#error-handling)
+- [Testing](#testing)
+- [Security](#security)
+- [Backend Best Practices](#backend-best-practices)
+- [Frontend Best Practices](#frontend-best-practices)
+- [Directory Structure/Layout Best Practices](#directory-structure/layout-best-practices)
+
+---
+
+## Naming Conventions
+
+- **Variables:** Use `camelCase` for variable names (e.g., `let myVariable`).
+- **Constants:** Use `UPPER_CASE` for constants (e.g., `const MAX_SIZE = 100`).
+- **Functions:** Use `camelCase` for function names (e.g., `function calculateTotal()`).
+- **Classes:** Use `PascalCase` for class names (e.g., `class MyClass {}`).
+- **Files:** Use `kebab-case` for file names (e.g., `my-component.js`).
+
+---
+
+## Formatting
+
+### Frontend Development
+- **Indentation:** Use tab or 4 spaces for indentation.
+- **Line Length:** Keep lines under 80 characters.
+- **Semicolons:** Use semicolons at the end of statements.
+- **Quotes:** Use single quotes for strings.
+
+### Backend Development
+- **Indentation**: Same as frontend development
+- **Line Length**: Favour short length methods (_if it is long, consider refactoring or extracting methods from it_)
+- **SOLID**: Keep SOLID principles in mind when designing
+---
+
+## Comments
+
+- Write clear and concise comments.
+- Use comments to explain complex logic.
+- Avoid obvious comments.
+
+---
+
+## Error Handling
+
+- Use `try...catch` blocks for handling exceptions.
+- Log errors to a logging service.
+- Provide user-friendly error messages.
+
+---
+
+## Testing
+
+- Write unit/integration tests for all new features.
+- Aim for 80% code coverage.
+- Use a testing framework like Jest or Mocha for frontend, NUnit for C# projects.
+
+---
+
+## Security
+
+- Sanitize all user input.
+- Use parameterized queries to prevent SQL injection.
+- Store passwords securely using a hashing algorithm.
+- Store application variables in key vault
+
+---
+
+## Directory Structure/Layout
+
+- **Feature-Based:** Organize files by feature rather than by type (e.g., `src/features/auth/` instead of `src/components/auth/`, `src/pages/auth/`).
+- **Clear Naming:** Use descriptive names for folders and files that clearly indicate their purpose.
+- **Flat Structure (when appropriate):** Avoid deep nesting of directories. A flatter structure can improve readability and navigation.
+- **Separate Concerns:** Keep related files together and separate unrelated ones. For example, place tests alongside the code they test.
+- **Configuration Files:** Keep project-level configuration files (e.g., `package.json`, `tsconfig.json`, `vite.config.ts`) at the root of the project.
+- **Public Assets:** Store static assets (images, fonts) in a designated `public` or `assets` directory.
+- **Documentation:** Maintain a `docs` directory for project documentation, including API documentation, setup guides, and architectural decisions.
+
+---
+
+## Backend Best Practices
+
+- **API Design:** Follow RESTful principles for API design. Use consistent naming conventions for endpoints.
+- **Relational Database:** Use an Object-Relational Mapper (ORM) to interact with the database. Use database migrations to manage schema changes.
+- **NoSQL Database:**
+    - **Data Modeling:** Design your data models based on the access patterns of your application. Denormalization is common and often encouraged.
+    - **Indexing:** Use indexes to improve query performance. Avoid indexing fields with low cardinality.
+    - **Querying:** Use the appropriate query language for your database. Avoid full-text searches on large datasets without proper indexing.
+    - **Scalability:** Choose a NoSQL database that can scale horizontally. Use sharding to distribute data across multiple servers.
+- **Performance:** Use caching to improve performance. Use asynchronous operations for long-running tasks.
+- **Scalability:** Design stateless services that can be easily scaled horizontally.
+- **Configuration:** Store configuration in environment variables or key vault. Do not hardcode configuration values in the code.
+- **Logging:** Use structured logging to make logs easier to search and analyze.
+
+---
+
+## Frontend Best Practices
+
+- **Component-Based Architecture:** Design UI using reusable components. Each component should have a single responsibility.
+- **State Management:** Use a predictable state management library (e.g., Redux toolkit, Zustand, React Context API) for complex applications.
+- **Performance Optimization:**
+    - Lazy load components and routes.
+    - Optimize images and other assets.
+    - Use virtualization for long lists.
+- **Accessibility (A11y):** Ensure your application is accessible to all users, including those with disabilities. Use semantic HTML and ARIA attributes.
+- **Responsive Design:** Design for various screen sizes and devices using CSS media queries or responsive frameworks.
+
+### Considerations when developing in React.js with TypeScript
+
+- **Typing Props:** Always define types for component props using TypeScript interfaces.
+
+  ```typescript
+  interface MyComponentProps {
+    name: string;
+    age?: number;
+  }
+
+  const MyComponent: React.FC<MyComponentProps> = ({ name, age }) => {
+    // ...
+  };
+  ```
+
+- **Custom Hooks:** Encapsulate reusable logic in custom hooks.
+
+  ```typescript
+  import { useState, useEffect } from 'react';
+
+  function useFetchData<T>(url: string): T | null {
+    const [data, setData] = useState<T | null>(null);
+
+    useEffect(() => {
+      fetch(url)
+        .then(res => res.json())
+        .then(data => setData(data));
+    }, [url]);
+
+    return data;
+  }
+  ```
+
+- **Memoization:** Use `React.memo`, `useMemo`, and `useCallback` to prevent unnecessary re-renders.
+
+  ```typescript
+  const MemoizedComponent = React.memo(({ prop1, prop2 }) => {
+    // ...
+  });
+
+  const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
+  const handleClick = useCallback(() => {
+    // ...
+  }, [dependency]);
+  ```
+
+- **Strict Mode:** Use React's `StrictMode` during development to highlight potential problems.
+
+  ```typescript
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+  ```
+
+
 
 
 [Back to Home](.)

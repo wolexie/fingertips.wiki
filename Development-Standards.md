@@ -51,6 +51,22 @@ The built-in wiki application in the github project site is suggested to be used
 As a rule of thumb, a design document should be produced for all projects. Exceptions to this rule would be for very small-scale projects where the effort of producing the design document would outweigh the benefit.  The design (documented or not) of all new project work should be presented to the development team for discussion at the scheduled team meeting.
 It is recommended that performance is considered during the design stage.
 
+### Design Board ###
+A software development design board will sit to:
+- _**Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.**_
+- _**Help ensure consistent application of the standards**_
+
+The spirit of the board is that of advisory rather than formal approval.  
+The lead developer should alert the board Development Manager/Lead of upcoming design and then a meeting can be scheduled. No formal documentation is required – the intent is to ‘discuss’ and maybe influence design approach.
+
+### Architectural Review ###
+This board sits to:
+- _**Review the early design approach of initiatives. The lead developer should present the key aspects of the design document.**_
+
+This board convenes in the following circumstances:
+- _**When a completely new initiative is being developed**_
+- _**If a new technology is being proposed for use in development**_
+
 ---
 
 [Back to Home](.)

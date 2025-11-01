@@ -14,6 +14,7 @@ This document provides coding standards for projects. Following these standards 
 - [Backend Best Practices](#backend-best-practices)
 - [Frontend Best Practices](#frontend-best-practices)
 - [Directory Structure/Layout Best Practices](#directory-structure/layout-best-practices)
+- [Unit/Integration Test Best Practices](#unit/integration-test-best-practices)
 
 ---
 
@@ -169,6 +170,21 @@ This document provides coding standards for projects. Following these standards 
   );
   ```
 
+## Unit/Integration Test Best Practices
+> [!Tip]
+> Tests are part of the system not an overhead.
+
+- They should be treated with the same care as the rest of the code. Refactor tests to improve them the same way as you would the rest of the code.
+- Unit/integration tests should be subject to peer review the same as the rest of the code.
+- Unit/integration test names should clearly describe what the test is seeking to do and should use words such as Will or Can.<br> 
+> e.g. CanAddTwoNumbers rather than Should or Shall <br>e.g. ShouldAddTwoNumbers. <br>The former suggests a stronger intent to the reader.
+
+- Each test must be atomic.  A test harness tests one thing and one thing only and must not be dependent on other tests.
+- Structure the test so that the act, arrange and assert sections are self-explanatory without adding comments that say “Act”, “Arrange” and “Assert”. The test should flow naturally from setup to assertion so that another developer can read the test.
+- Testing asynchronous code is possible but ask yourself - _"Is asynchronous code a part of the domain of the application or an external concern?"_
+- Keep tests small. In most tests, this is usually unachievable. It is however, desirable. Tests with complex setup can have the setup code moved to functions to keep the body of the test to a minimum.
+- Use mocks, fakes and stubs to impersonate external dependencies where necessary.<br>Avoid having a mock return a mock, it can lead to messy, hard to understand code.
+- If you really must return a mock from a mock, hide the implementation in a method to avoid cognitive load on the reader.
 
 
 

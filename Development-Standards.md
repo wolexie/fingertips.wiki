@@ -253,7 +253,41 @@ Applications usually have a set of configs for each environment; dev/test/prod e
 > - Don’t access the configuration directly. Wrap the configuration in a class It that implements the Strategy pattern.<br>This removes a hard dependency on the configuration file and consequently simplifies the writing of unit tests.<br>Failing to do this makes the testing of different configuration options practically impossible.<br> 
 > - Only make variables configurable if it is likely that they will need to be changed during or after release.
 
+### Feature Toggling ###
+Feature toggling is a convenient mechanism to toggle functionality at runtime. This can help at build time by sometimes reducing the need to branch when an isolated feature can be toggled. It is also useful when deploying a change, but the exact switch date is unknown and may require a rollback.
+
 ---
+
+## Logging ##
+
+### General
+Log to text files on the local filesystem before considering other destinations. All other loggings in the deployment environments will be to app insights. For services, also log to the Windows event log.
+
+### Exception logging
+All apps and services should provide some level of logging. The logging level should provide a verbose level for debug purposes 
+> imagine you are trying to debug your app solely based on this data. Reading your logs during development is a good way to check you are outputting useful information.<br>Remember if your log is shared that you need to log the username
+
+Verbose logging is useful in development but not practical in production, filling storage space with too much info. Error logging should aim to concisely describe the problem and where it occurred.<br>
+
+### Telemetrics
+Telemetrics is a positive form of logging – tracking what happens when things go as planned instead of exceptions.<br>
+Tracking what features of an application are used is extremely useful.<br>
+
+From such data you can
+- Justify removing, improving or highlighting unused features. 
+- Track abuse or penetration/attack attempts
+- Monitor the performance of operations
+
+Both Telemetrics and exception logging should provide the following fields
+- Datetime [dd mmm yyyy hh:mm:ss]
+- Anonymise User login name as per security policy
+- Method name where exception occurred if applicable
+- Severity Level (Critical, Error, Warning, Information, Verbose)
+- Exception text or Operation performed for telemetrics
+- Performance: time to complete operation in milli-seconds
+
+Log data should be stored in either a log file or a database and/or in application insights.
+> More information on how to set up App Insights will be included in a separate document.
 
 
 |  |  |  |

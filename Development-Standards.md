@@ -82,6 +82,21 @@ The lead developer should advise the service management team of the need to pres
 ## Automated Build and Release ##
 Automated Build & Release will enabled and setup in every project by default (Exceptions to this do exist but will be at the discretion of the Development Manager/Lead).
 
+---
+
+## Source Control ##
+Our default repository for all source code is within a Github project.
+> [!Tip]
+> Familiarity with git is essential
+
+### Repository Structure ###
+When working on code you should store it in repos\project-name directory and use git to control your changes/commits.
+
+The following Repository structure is recommended but is not enforced:
+
+| Directory | Description |
+| :---:  | :---: |
+| / | Root directory of project and may contain solution file, nuget config |
 
 
 ---

@@ -38,7 +38,7 @@ This document provides coding standards for projects. Following these standards 
 ### Backend Development
 - **Indentation**: Same as frontend development
 - **Line Length**: Favour short length methods (_if it is long, consider refactoring or extracting methods from it_)
-- **SOLID**: Keep SOLID principles in mind when designing
+- [**SOLID**](https://en.wikipedia.org/wiki/SOLID "External: Read more about SOLID principles in wikipedia"): Keep SOLID principles in mind so as to create maintainable, scalable, and flexible code.
 ---
 
 ## Comments

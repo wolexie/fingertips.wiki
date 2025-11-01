@@ -34,6 +34,22 @@ Once your estimate is ready it should NOT be provided verbally to the Project Ma
 Projects are expected to follow [SCRUM](https://en.wikipedia.org/wiki/Scrum_(software_development) "External: Read more about SCRUM methodology in wikipedia") methodology and will require individual user stories/requirements to be sized.  The guidelines on sizing may be Project specific, but as a rule they should be made by the team member(s) responsible for delivering on the requirement and should relate to the total number of hours expected to deliver the requirement (including Dev, Test, Prod & Ops time).
 There is value in providing estimates on individual requirements for [_**BAU**_](# "Business as Usual") releases or non-Agile work as well.  This may very well have been done as part of the work to gather the initial estimate.
 
+---
+
+## Design ##
+Complex projects require design documentation that cover as a minimum the following:
+- **Scope**
+- **Architectural Component Diagram**
+- **Scalability & Performance**
+- **Integrations**
+- **Data Feeds**
+- **Security**
+- **Environments**
+- **Test Considerations - approach to designing testable code**
+
+The built-in wiki application in the github project site is suggested to be used to document and visualise the software architecture as well as all other documentation.
+As a rule of thumb, a design document should be produced for all projects. Exceptions to this rule would be for very small-scale projects where the effort of producing the design document would outweigh the benefit.  The design (documented or not) of all new project work should be presented to the development team for discussion at the scheduled team meeting.
+It is recommended that performance is considered during the design stage.
 
 ---
 

@@ -97,7 +97,16 @@ The following Repository structure is recommended but is not enforced:
 | Directory | Description |
 | :---:  | :---: |
 | / | Root directory of project and may contain solution file, nuget config |
-
+| /src | Contains all development projects |
+| /tests | Contains all unit/integration test projects |
+| /tests/automated | Contains all automated Test projects with the exception of Unit Tests |
+| /docs | Contains additional documentation |
+| /packages | Automatically created directory where nuget/node packages are stored |
+| /scripts | Contains any powerShell scripts |
+| /libs | Downloaded (non-nuget) libraries should be added into a sub-folder per library |
+| /pipeline | Contain all bicep for infrastructure and pipeline definition |
+| /pipeline/infrastructure | Contains infrastructure definition for project |
+| /pipeline/pipeline | Containn pipeline definition for project |
 
 ---
 

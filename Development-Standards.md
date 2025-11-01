@@ -28,6 +28,12 @@ Estimates should be in [_**PE**_](# "perfect engineering days refer to a day wit
 Please ensure that you provide as many caveats and assumptions as possible especially on initial estimates when you may only know high-level objectives.
 Once your estimate is ready it should NOT be provided verbally to the Project Manager/Lead – the assumptions and caveats that go with that will ultimately be lost.  It is recommended that you present the estimate to the Project Manager to make sure it is clear what is meant by [_**PE**_](# "perfect engineering days refer to a day with no meetings or distractions") days and to explain the rationale behind the assumptions & caveats.
 
+---
+
+### User Stories/Requirement Estimates ###
+Projects are expected to follow [SCRUM](https://en.wikipedia.org/wiki/Scrum_(software_development) "External: Read more about SCRUM methodology in wikipedia") methodology and will require individual user stories/requirements to be sized.  The guidelines on sizing may be Project specific, but as a rule they should be made by the team member(s) responsible for delivering on the requirement and should relate to the total number of hours expected to deliver the requirement (including Dev, Test, Prod & Ops time).
+There is value in providing estimates on individual requirements for [_**BAU**_](# "Business as Usual") releases or non-Agile work as well.  This may very well have been done as part of the work to gather the initial estimate.
+
 
 ---
 

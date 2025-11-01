@@ -1,6 +1,11 @@
 # Coding Standards 
+This document outlines the required coding standards and version control procedures for all projects developed by the development team. Adherence to these standards is mandatory for all code contributions.
 
-This document provides coding standards for projects. Following these standards will help us write clean, consistent, and maintainable code.
+The core philosophy behind these standards is:
+- **Readability**: Code should be easy to read and understand, as most time is spent reading code rather than writing it.<br>
+- **Maintainability**: Code changes should be safe, predictable, and simple to implement.<br>
+- **Consistency**: A consistent style simplifies collaboration and reduces mental overhead. <br>
+- **Performance**: Code should be efficient, though not at the expense of clarity.
 
 *This document is evolving*
 
@@ -17,13 +22,12 @@ This document provides coding standards for projects. Following these standards 
 - [Unit/Integration Test Best Practices](#unitintegration-test-best-practices)
 
 ---
+## General Coding Rules
 
-## Naming Conventions
-
-- **Variables:** Use `camelCase` for variable names (e.g., `let myVariable`).
-- **Constants:** Use `UPPER_CASE` for constants (e.g., `const MAX_SIZE = 100`).
-- **Functions:** Use `camelCase` for function names (e.g., `function calculateTotal()`).
-- **Classes:** Use `PascalCase` for class names (e.g., `class MyClass {}`).
+### Naming Conventions
+- **Variables and Functions:** Use `camelCase` names (e.g., `let myVariable`, `function calculateTotal`) and names should be description.
+- **Constants:** Use `UPPER_CASE` for global, unchangeable constants (e.g., `const MAX_SIZE = 100`).
+- **Classes and Constructors:** Use `PascalCase` for class names (e.g., `class MyClass {}`).
 - **Files:** Use `kebab-case` for file names (e.g., `my-component.js`).
 
 ---

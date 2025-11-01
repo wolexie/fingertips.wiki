@@ -11,9 +11,9 @@ This document provides coding standards for projects. Following these standards 
 - [Error Handling](#error-handling)
 - [Testing](#testing)
 - [Security](#security)
+- [Directory Structure/Layout Best Practices](#directory-structurelayout)
 - [Backend Best Practices](#backend-best-practices)
 - [Frontend Best Practices](#frontend-best-practices)
-- [Directory Structure/Layout Best Practices](#directory-structure/layout-best-practices)
 - [Unit/Integration Test Best Practices](#unitintegration-test-best-practices)
 
 ---
